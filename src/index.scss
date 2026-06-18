@@ -1,0 +1,44 @@
+:root {
+  /* Color tokens */
+  --color-bg: #fff6e9;
+  --color-surface: #ffffff;
+  --color-ink: #241c15;
+  --color-ink-muted: #8a7a64;
+  --color-charcoal: #2b2118;
+  --color-mustard: #e8a33d;
+  --color-mustard-dark: #c97f1f;
+  --color-tomato: #c8553d;
+  --color-tomato-dark: #a8402b;
+  --color-pickle: #5f8267;
+  --color-line: #e3d5bd;
+
+  /* Type tokens */
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+table {
+  font-family: var(--font-body);
+}

@@ -1,0 +1,189 @@
+.receipt {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+
+.receipt__paper {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  padding: 1.85rem 1.5rem 2.1rem;
+  font-family: var(--font-mono);
+  box-shadow: 0 14px 32px -20px rgba(36, 28, 21, 0.4);
+}
+
+/* Perforated top edge, like a roll of receipt paper torn off the printer */
+.receipt__paper::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-image: radial-gradient(circle, var(--color-bg) 3.5px, transparent 4px);
+  background-size: 16px 16px;
+  background-position: 0 -8px;
+}
+
+/* Torn zig-zag bottom edge */
+.receipt__paper::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--color-surface);
+  clip-path: polygon(
+    0% 0%, 4% 100%, 8% 0%, 12% 100%, 16% 0%, 20% 100%, 24% 0%, 28% 100%,
+    32% 0%, 36% 100%, 40% 0%, 44% 100%, 48% 0%, 52% 100%, 56% 0%, 60% 100%,
+    64% 0%, 68% 100%, 72% 0%, 76% 100%, 80% 0%, 84% 100%, 88% 0%, 92% 100%,
+    96% 0%, 100% 100%, 100% 0%
+  );
+}
+
+.receipt__brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.receipt__subtitle {
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-mustard-dark);
+  margin: 0.3rem 0 1.3rem;
+}
+
+.receipt__items {
+  border-top: 1px dashed var(--color-line);
+  border-bottom: 1px dashed var(--color-line);
+  padding: 0.75rem 0;
+  min-height: 2.5rem;
+}
+
+.receipt__empty {
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.receipt__line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+}
+
+.receipt__line-name {
+  color: var(--color-ink);
+}
+
+.receipt__line-price {
+  color: var(--color-ink-muted);
+}
+
+.receipt__line-remove {
+  background: none;
+  border: none;
+  color: var(--color-tomato);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.15rem;
+}
+
+.receipt__line-remove:hover {
+  color: var(--color-tomato-dark);
+}
+
+.receipt__rules {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  background: rgba(200, 85, 61, 0.08);
+  color: var(--color-tomato-dark);
+  font-size: 0.74rem;
+  border-radius: 4px;
+}
+
+.receipt__rules li + li {
+  margin-top: 0.25rem;
+}
+
+.receipt__totals {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+}
+
+.receipt__totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+}
+
+.receipt__totals-row--discount {
+  color: var(--color-pickle);
+}
+
+.receipt__totals-row--final {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  border-top: 1px dashed var(--color-line);
+  margin-top: 0.45rem;
+  padding-top: 0.55rem;
+}
+
+.receipt__error {
+  color: var(--color-tomato-dark);
+  font-size: 0.78rem;
+  margin: 0.8rem 0 0;
+}
+
+.receipt__submit {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.75rem;
+  background: var(--color-mustard);
+  color: var(--color-ink);
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.receipt__submit:hover:not(:disabled) {
+  background: var(--color-mustard-dark);
+}
+
+.receipt__submit:disabled {
+  background: var(--color-line);
+  color: #a99c87;
+  cursor: not-allowed;
+}
+
+.receipt__submit:focus-visible {
+  outline: 2px solid var(--color-tomato);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .receipt {
+    position: static;
+  }
+}
